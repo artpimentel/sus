@@ -1,0 +1,141 @@
+.container {
+  height: 100%;
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: var(--light-complementary-color);
+  position: relative;
+  aspect-ratio: 1 / 1;
+  flex: 1;
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition-slow);
+}
+
+.iconContainer {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: var(--transition-normal);
+}
+
+.cardImage {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+}
+
+.cardIcon {
+  color: var(--primary-color);
+  transition: var(--transition-slow);
+}
+
+.intro {
+  background: rgba(255, 255, 255, 0);
+  height: 100%;
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  box-sizing: border-box;
+
+  position: absolute;
+  bottom: -75%;
+  left: 0;
+  right: 0;
+
+  color: var(--dark-color);
+  transition: var(--transition-slow);
+
+  display: flex;
+  flex-flow: column nowrap;
+  gap: var(--space-xs);
+}
+
+.cardTitle {
+  font-size: var(--ft-sm);
+  font-weight: 600;
+}
+
+.cardDescription {
+  font-size: var(--ft-sm);
+  margin: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: var(--transition-slow);
+  line-height: 1.4;
+
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+/* Hover Effects */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card:hover .cardIcon {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.card:hover .intro {
+  padding: var(--space-md);
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  bottom: 0;
+}
+
+.card:hover .cardDescription {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .menuGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    max-width: 450px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding: var(--space-sm);
+  }
+
+  .card {
+    height: 250px;
+  }
+
+  .cardTitle {
+    font-size: var(--ft-lg);
+  }
+
+  .cardDescription {
+    font-size: var(--ft-xs);
+  }
+}

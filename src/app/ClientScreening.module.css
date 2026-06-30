@@ -1,0 +1,126 @@
+.container {
+  height: 100%;
+
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.selectedInfo {
+  padding: var(--space-sm);
+  background: var(--light-complementary-color);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary-color);
+  margin-top: var(--space-sm);
+}
+
+.selectedInfo p {
+  margin: 0;
+  color: var(--dark-color);
+  font-weight: 500;
+}
+
+.inputError {
+  border-color: #e74c3c !important;
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2) !important;
+}
+
+.errorMessage {
+  display: block;
+  color: #e74c3c;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: right;
+  gap: var(--space-sm);
+}
+
+.actions > button {
+  background: var(--light-complementary-color);
+  padding: var(--space-sm);
+
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition: var(--transition-normal);
+}
+
+.actions > button:hover:not(:disabled) {
+  box-shadow: var(--shadow-md);
+}
+
+.actions > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actions > button:last-child {
+  background: var(--primary-color);
+  color: var(--light-color);
+}
+
+/* Indicador de consulta */
+.consultingIndicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+  padding: var(--space-xs);
+  background-color: rgba(23, 77, 141, 0.1);
+  border-radius: var(--radius-xs);
+  font-size: 0.875rem;
+  color: var(--primary-color);
+}
+
+/* Dados do SUS encontrados */
+.susDataFound {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
+  padding: var(--space-sm);
+  background-color: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  border-radius: var(--radius-sm);
+}
+
+.successIcon {
+  background-color: #2ecc71;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.patientInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.patientInfo strong {
+  color: var(--dark-color);
+  font-size: 0.9rem;
+}
+
+.patientInfo span {
+  color: var(--dark-complementary-color);
+  font-size: 0.8rem;
+}

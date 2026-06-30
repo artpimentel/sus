@@ -1,0 +1,59 @@
+.content {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: var(--space-md);
+}
+
+.countdown {
+  background: var(--danger-soft);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  color: var(--danger-color);
+}
+
+.countdownText {
+  font-size: var(--ft-md);
+}
+
+.countdownText strong {
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: right;
+  gap: var(--space-sm);
+}
+
+.actions > * {
+  background: var(--light-complementary-color);
+  padding: var(--space-sm);
+
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition: var(--transition-normal);
+}
+
+.actions > *:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.actions > :last-child {
+  background: var(--primary-color);
+  color: var(--light-color);
+}
+
+.confirmBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+}

@@ -1,0 +1,22 @@
+.closeBtn {
+  background: transparent;
+  aspect-ratio: 1 / 1;
+  padding: var(--space-xs);
+
+  border: none;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: var(--ft-lg);
+
+  cursor: pointer;
+
+  transition: var(--transition-normal);
+}
+
+.closeBtn:hover {
+  color: var(--primary-color);
+}

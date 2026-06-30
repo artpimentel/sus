@@ -1,0 +1,111 @@
+.card {
+  background: var(--card-bg, var(--light-color));
+
+  border: 1px solid var(--border-color);
+
+  overflow: hidden;
+
+  flex: 1;
+}
+
+/* =========================
+   Sizes
+========================= */
+
+.small {
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.small .title {
+  font-size: var(--ft-md);
+}
+
+.small .description {
+  font-size: var(--ft-xs);
+}
+
+.medium {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.medium .title {
+  font-size: var(--ft-lg);
+}
+
+.medium .description {
+  font-size: var(--ft-sm);
+}
+
+.large {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.large .title {
+  font-size: var(--ft-xl);
+}
+
+.large .description {
+  font-size: var(--ft-md);
+}
+
+/* =========================
+   Animation
+========================= */
+
+.animated {
+  transition: var(--transition-normal);
+}
+
+.animated:hover {
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Header
+========================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+
+  padding: var(--space-lg);
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.title {
+  margin: 0;
+
+  font-weight: 600;
+
+  color: var(--dark-color);
+}
+
+.description {
+  margin: var(--space-xs) 0 0;
+
+  color: var(--muted-color);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-sm);
+
+  flex-shrink: 0;
+}
+
+/* =========================
+   Content
+========================= */
+
+.content {
+  padding: var(--space-lg);
+}

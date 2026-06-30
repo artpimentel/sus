@@ -1,0 +1,385 @@
+.container {
+  display: grid;
+  grid-template-columns: 1.5fr 2fr;
+  gap: var(--space-xl);
+  width: 100%;
+  min-height: 600px;
+  align-items: start;
+}
+
+.svgContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+  max-height: 800px;
+  overflow: hidden;
+}
+
+.bodySvg {
+  width: 100%;
+  height: 100%;
+  max-width: 280px;
+  max-height: 750px;
+  object-fit: contain;
+}
+
+.rightPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.questionTitle {
+  margin: 0 !important;
+  color: var(--primary-color);
+  font-size: var(--ft-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  font-family: var(--font-quicksand);
+  user-select: none;
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--primary-color);
+  flex-shrink: 0;
+}
+
+.bodyPart {
+  transition: all 0.3s ease;
+}
+
+.bodyPart:hover {
+  filter: brightness(1.1);
+  stroke-width: 3;
+}
+
+.selectedParts {
+}
+
+.selectedParts h4 {
+  margin: 0 0 var(--space-md) 0;
+  color: var(--primary-color);
+  font-size: var(--ft-md);
+  font-weight: 600;
+  font-family: var(--font-quicksand);
+  user-select: none;
+}
+
+.partsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: var(--space-xs);
+}
+
+.selectedPart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-color);
+  color: var(--light-color);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: var(--ft-sm);
+  font-family: var(--font-quicksand);
+  line-height: 1.2;
+  min-height: 2rem;
+  transition: var(--transition-normal);
+  user-select: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.selectedPart:hover {
+  background-color: var(--primary-complementary-color);
+}
+
+.removeButton {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: var(--light-color);
+  cursor: pointer;
+  font-size: var(--ft-sm);
+  line-height: 1;
+  padding: 0;
+  border-radius: 50%;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-normal);
+  flex-shrink: 0;
+  margin-left: var(--space-xs);
+}
+
+.removeButton:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.emptyState {
+  color: var(--dark-complementary-color);
+  font-size: var(--ft-md);
+  font-family: var(--font-quicksand);
+  user-select: none;
+  text-align: center;
+  padding: var(--space-xl);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-md);
+}
+
+/* Estilos para detalhes da parte selecionada */
+.partDetails {
+  flex: 1;
+  display: flex;
+  flex-flow: column;
+  gap: var(--space-sm);
+}
+
+.selectedPartHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--primary-color);
+  color: var(--light-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.partName {
+  margin: 0;
+  font-size: var(--ft-lg);
+  font-weight: 600;
+  font-family: var(--font-quicksand);
+}
+
+.clearButton {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: var(--light-color);
+  cursor: pointer;
+  font-size: var(--ft-lg);
+  line-height: 1;
+  padding: 0;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.clearButton:hover {
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(1.1);
+}
+
+.partDescription {
+  padding: var(--space-sm);
+  background: var(--light-complementary-color);
+  border-radius: var(--radius-sm);
+}
+
+.partDescription p {
+  margin: 0;
+  color: var(--dark-color);
+  font-size: var(--ft-sm);
+  line-height: 1.5;
+  font-family: var(--font-quicksand);
+}
+
+.symptomsSection,
+.causesSection {
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.symptomsSection h4,
+.causesSection h4 {
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--primary-color);
+  font-size: var(--ft-md);
+  font-weight: 600;
+  font-family: var(--font-quicksand);
+}
+
+.symptomsList,
+.causesList {
+  margin: 0;
+  padding-left: var(--space-md);
+  list-style-type: disc;
+}
+
+.symptomsList li,
+.causesList li {
+  color: var(--dark-complementary-color);
+  font-size: var(--ft-sm);
+  line-height: 1.4;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-quicksand);
+}
+
+.symptomsList li:last-child,
+.causesList li:last-child {
+  margin-bottom: 0;
+}
+/* Responsividade para telas menores */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-lg);
+  }
+
+  .svgContainer {
+    min-height: 500px;
+  }
+
+  .bodySvg {
+    max-width: 250px;
+    max-height: 650px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .svgContainer {
+    order: 2;
+    min-height: 400px;
+    max-height: 500px;
+  }
+
+  .rightPanel {
+    order: 1;
+    min-height: auto;
+    max-height: none;
+  }
+
+  .bodySvg {
+    max-width: 200px;
+    max-height: 450px;
+  }
+
+  .questionTitle {
+    font-size: var(--ft-md);
+    text-align: left;
+  }
+
+  .partsList {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: var(--space-xs);
+  }
+
+  .selectedPart {
+    font-size: var(--ft-xs);
+    padding: var(--space-xs) var(--space-sm);
+    min-height: 1.5rem;
+  }
+
+  .removeButton {
+    width: 1rem;
+    height: 1rem;
+    font-size: var(--ft-xs);
+  }
+
+  .partDetails {
+    max-height: 400px;
+  }
+
+  .selectedPartHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .partName {
+    font-size: var(--ft-md);
+  }
+
+  .partDescription p {
+    font-size: var(--ft-xs);
+  }
+
+  .symptomsSection h4,
+  .causesSection h4 {
+    font-size: var(--ft-sm);
+  }
+
+  .symptomsList li,
+  .causesList li {
+    font-size: var(--ft-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    gap: var(--space-md);
+  }
+
+  .svgContainer {
+    min-height: 350px;
+    max-height: 400px;
+    padding: var(--space-xs);
+  }
+
+  .rightPanel {
+    padding: var(--space-sm);
+    gap: var(--space-sm);
+  }
+
+  .bodySvg {
+    max-width: 180px;
+    max-height: 350px;
+  }
+
+  .questionTitle {
+    font-size: var(--ft-sm);
+  }
+
+  .partsList {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  }
+
+  .selectedPart {
+    padding: var(--space-xs);
+    min-height: 1.2rem;
+  }
+
+  .removeButton {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .partName {
+    font-size: var(--ft-sm);
+  }
+
+  .clearButton {
+    width: 1.2rem;
+    height: 1.2rem;
+    font-size: var(--ft-sm);
+  }
+
+  .symptomsSection,
+  .causesSection {
+    padding: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .partDescription {
+    padding: var(--space-sm);
+  }
+
+  .partDetails {
+    padding: var(--space-xs);
+    max-height: 300px;
+  }
+}

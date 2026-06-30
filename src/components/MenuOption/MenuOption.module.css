@@ -1,0 +1,48 @@
+.menuOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  
+  padding: var(--space-lg);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--light-color);
+  
+  font-family: var(--font-quicksand);
+  font-size: var(--ft-md);
+  font-weight: 600;
+  color: var(--primary-color);
+  
+  cursor: pointer;
+  transition: var(--transition-normal);
+  
+  min-height: 120px;
+}
+
+.menuOption:hover {
+  border-color: var(--primary-color);
+  background-color: var(--light-complementary-color);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.menuOption:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--primary-color);
+}
+
+.title {
+  text-align: center;
+  line-height: 1.4;
+}

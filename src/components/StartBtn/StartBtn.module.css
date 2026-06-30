@@ -1,0 +1,110 @@
+.container {
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  position: absolute;
+
+  width: 120px;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+
+  background: var(--primary-color);
+
+  transform: scale(0);
+  opacity: 0;
+
+  z-index: 100;
+
+  pointer-events: none;
+}
+
+.overlayActive {
+  animation: revealOverlay 1s forwards;
+}
+
+@keyframes revealOverlay {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(30);
+    opacity: 0;
+  }
+}
+
+.element {
+  position: relative;
+}
+
+.active {
+  animation: hideElement 0s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes hideElement {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+.btn {
+  background-color: var(--primary-color);
+  padding: var(--space-xl);
+  aspect-ratio: 1 / 1;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--light-color);
+  font-size: var(--ft-xl);
+  font-weight: bold;
+}
+
+.pulse {
+  background-color: var(--primary-color);
+  height: 100%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+
+  position: absolute;
+  z-index: -1;
+
+  animation: pulse 2s infinite ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}

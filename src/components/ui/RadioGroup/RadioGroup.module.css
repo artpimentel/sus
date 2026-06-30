@@ -1,0 +1,59 @@
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.options {
+  display: flex;
+  flex-flow: row nowrap;
+  gap: var(--space-sm);
+}
+
+.options.vertical {
+  flex-direction: column;
+}
+
+.option {
+  flex: 1;
+  cursor: pointer;
+}
+
+.vertical .option {
+  flex: unset;
+}
+
+.option input {
+  display: none;
+}
+
+.option span {
+  background: var(--light-complementary-color);
+  padding: var(--space-sm);
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--dark-color);
+  font-size: var(--ft-md);
+
+  transition: var(--transition-normal);
+}
+
+.vertical .option span {
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.option:hover span {
+  color: var(--light-color);
+  background: var(--primary-color);
+}
+
+.option input:checked + span {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--light-color);
+}

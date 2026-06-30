@@ -1,0 +1,25 @@
+.label {
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.text {
+  font-size: var(--ft-sm);
+}
+
+.label > input,
+.label > textarea,
+.label > select {
+  background: var(--light-complementary-color);
+  min-width: 300px;
+  padding: var(--space-sm);
+
+  outline: none;
+  resize: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+
+  font-family: inherit;
+  font-size: var(--ft-md);
+}

@@ -1,0 +1,81 @@
+:root {
+  /* === Colors === */
+
+  --primary-color: #174d8d;
+  --primary-complementary-color: #1c3054;
+
+  --dark-color: #1f1f1f;
+  --dark-complementary-color: #2f2f2f;
+
+  --light-color: #fefefe;
+  --light-complementary-color: #f0f0f0;
+
+  --border-color: #d0d0d0;
+
+  /* =========================
+    Pastel (background leve)
+  ========================= */
+  --success-soft: #dcfce7;
+  --warning-soft: #fef3c7;
+  --danger-soft: #fee2e2;
+
+  /* =========================
+    Viva (cor principal)
+  ========================= */
+  --success-color: #22c55e;
+  --warning-color: #f59e0b;
+  --danger-color: #ef4444;
+
+  /* =========================
+    Escura (hover / ativo)
+  ========================= */
+  --primary-dark: #cc0033;
+  --success-dark: #16a34a;
+  --warning-dark: #d97706;
+  --danger-dark: #dc2626;
+
+  /* =========================
+    Fechada (texto / contraste)
+  ========================= */
+  --success-text: #166534;
+  --warning-text: #92400e;
+  --danger-text: #7f1d1d;
+
+  /* === Text === */
+
+  --font-quicksand: "Quicksand", sans-serif;
+
+  --ft-xs: 10px;
+  --ft-sm: 12px;
+  --ft-md: 16px;
+  --ft-lg: 20px;
+  --ft-xl: 24px;
+
+  /* === Shadows === */
+
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.75);
+
+  /* === Border Radius === */
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* === Spacing === */
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+
+  /* === Transitions === */
+
+  --transition-fast: all 0.1s ease;
+  --transition-normal: all 0.25s ease;
+  --transition-slow: all 0.5s ease;
+  --transition-veryslow: all 1s ease;
+}

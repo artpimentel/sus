@@ -1,0 +1,14 @@
+.header {
+  display: flex;
+  flex-flow: column nowrap;
+}
+
+.title {
+  font-size: var(--ft-xl);
+  font-weight: bold;
+}
+
+.description {
+  font-size: var(--ft-sm);
+  color: var(--dark-complementary-color);
+}
