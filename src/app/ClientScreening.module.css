@@ -124,3 +124,34 @@
   color: var(--dark-complementary-color);
   font-size: 0.8rem;
 }
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+  font-size: var(--font-size-md) !important;
+  color: var(--dark-complementary-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-color);
+  cursor: pointer;
+}
+
+.checkboxLabel:hover {
+  color: var(--dark-color);
+}
+
+.infoMessage {
+  font-size: var(--font-size-sm);
+  color: var(--dark-complementary-color);
+}
+
+.infoMessage strong {
+  color: var(--primary-complementary-color);
+}

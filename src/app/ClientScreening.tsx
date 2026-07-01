@@ -29,6 +29,7 @@ export default function ClientScreening() {
   );
   const [cpfError, setCpfError] = useState<string>("");
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [dontInformCpf, setDontInformCpf] = useState<boolean>(false);
 
   // Sincroniza o estado local com os dados do contexto
   useEffect(() => {
@@ -51,6 +52,11 @@ export default function ClientScreening() {
 
     setCpf(formattedCPF);
 
+    // Se digitou algo no CPF, desabilita o checkbox
+    if (value.length > 0) {
+      setDontInformCpf(false);
+    }
+
     // Limpa erro anterior
     setCpfError("");
 
@@ -63,20 +69,34 @@ export default function ClientScreening() {
     }
   }
 
-  function onSkip() {
-    // Salva dados do paciente para entrevista
-    const patientData = {
-      context: selectedContext as "self" | "other",
-      dataSource: "interview" as const,
-    };
+  function handleCheckboxChange(checked: boolean) {
+    setDontInformCpf(checked);
+    if (checked) {
+      setCpf("");
+      setCpfError("");
+    }
+  }
 
-    setPatientData(patientData);
-
-    // Redireciona para a entrevista
-    router.push("/interview");
+  function onBack() {
+    setSelectedContext("");
+    setCpf("");
+    setCpfError("");
+    setDontInformCpf(false);
   }
 
   async function handleConfirm() {
+    // Se o checkbox estiver marcado, vai direto para a entrevista
+    if (dontInformCpf) {
+      const patientData = {
+        context: selectedContext as "self" | "other",
+        dataSource: "interview" as const,
+      };
+
+      setPatientData(patientData);
+      router.push("/interview");
+      return;
+    }
+
     if (cpf && !validateCPF(cpf)) {
       setCpfError("CPF inválido");
       return;
@@ -91,7 +111,7 @@ export default function ClientScreening() {
     if (cpf) {
       try {
         susDataResult = await consultSusApi(cpf);
-        
+
         if (!susDataResult) {
           setCpfError("CPF não encontrado na base do SUS");
         }
@@ -125,8 +145,9 @@ export default function ClientScreening() {
   }
 
   const isCPFValid = cpf === "" || (isCPFComplete(cpf) && validateCPF(cpf));
-  const canConfirm = !isLoading && cpf !== "" && isCPFValid;
-  const canSkip = !isLoading && selectedContext !== "";
+  const canConfirm =
+    !isLoading && ((cpf !== "" && isCPFValid) || dontInformCpf);
+  const canBack = !isLoading && selectedContext !== "";
 
   return (
     <>
@@ -163,20 +184,39 @@ export default function ClientScreening() {
                 onChange={handleCPFChange}
                 maxLength={14}
                 className={cpfError ? styles.inputError : ""}
-                disabled={isLoading}
+                disabled={isLoading || dontInformCpf}
               />
 
               {cpfError && (
                 <span className={styles.errorMessage}>{cpfError}</span>
               )}
             </Label>
+
+            <label className={styles.checkboxLabel}>
+              <input
+                type="checkbox"
+                checked={dontInformCpf}
+                onChange={(e) => handleCheckboxChange(e.target.checked)}
+                disabled={isLoading}
+              />
+              Não sei, não tenho ou não quero informar o CPF
+            </label>
+
+            {dontInformCpf && (
+              <p className={styles.infoMessage}>
+                <strong>Atenção:</strong> Será necessário preencher um pequeno
+                formulário com informações básicas para continuar com o
+                atendimento.
+              </p>
+            )}
+
             <div className={styles.actions}>
               {isLoading ? (
                 <Spinner size={24} color="var(--primary-color)" />
               ) : (
                 <>
-                  <button onClick={onSkip} disabled={!canSkip}>
-                    Pular
+                  <button onClick={onBack} disabled={!canBack}>
+                    Voltar
                   </button>
                   <button
                     onClick={handleConfirm}
