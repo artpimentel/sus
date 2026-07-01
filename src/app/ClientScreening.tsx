@@ -215,13 +215,17 @@ export default function ClientScreening() {
                 <Spinner size={24} color="var(--primary-color)" />
               ) : (
                 <>
-                  <button onClick={onBack} disabled={!canBack}>
+                  <button 
+                    className={`${styles.button} ${styles.secondary}`}
+                    onClick={onBack} 
+                    disabled={!canBack}
+                  >
                     Voltar
                   </button>
                   <button
+                    className={`${styles.button} ${styles.primary}`}
                     onClick={handleConfirm}
                     disabled={!canConfirm}
-                    className={styles.confirmBtn}
                   >
                     Continuar
                   </button>

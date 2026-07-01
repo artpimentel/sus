@@ -69,7 +69,7 @@
 
 .btn {
   background-color: var(--primary-color);
-  padding: var(--space-xl);
+  padding: 40px;
   aspect-ratio: 1 / 1;
 
   border: none;
@@ -81,7 +81,7 @@
   justify-content: center;
 
   color: var(--light-color);
-  font-size: var(--ft-xl);
+  font-size: 40px;
   font-weight: bold;
 }
 

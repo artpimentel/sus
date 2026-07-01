@@ -10,7 +10,7 @@
 .menuGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
+  gap: var(--space-xl);
   justify-content: center;
   align-items: center;
 }
@@ -57,7 +57,7 @@
   box-sizing: border-box;
 
   position: absolute;
-  bottom: -75%;
+  bottom: -80%;
   left: 0;
   right: 0;
 
@@ -70,12 +70,12 @@
 }
 
 .cardTitle {
-  font-size: var(--ft-sm);
+  font-size: var(--ft-md);
   font-weight: 600;
 }
 
 .cardDescription {
-  font-size: var(--ft-sm);
+  font-size: var(--ft-md);
   margin: 0;
   visibility: hidden;
   opacity: 0;

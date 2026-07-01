@@ -3,7 +3,7 @@
   height: 100%;
   aspect-ratio: 9 / 16;
 
-  padding: var(--space-xl);
+  padding: 40px;
   border: 1px solid red;
 
   overflow: hidden;

@@ -2,6 +2,7 @@
 
 import { bodyPartQuestions, limbBodyParts, limbQuestions, priorityQuestions } from "@/data/bodyPartQuestions";
 import styles from "./BodyPartSummary.module.css";
+import { NonInteractiveText, NonInteractiveHeading, NonInteractiveParagraph } from "@/components/ui/NonInteractiveText";
 
 interface BodyPartSummaryProps {
   selectedBodyParts: string[];
@@ -53,12 +54,12 @@ export default function BodyPartSummary({ selectedBodyParts, gender }: BodyPartS
   const totalQuestions = totalBodyPartQuestions + priorityQuestions.length;
 
   return (
-    <div className={styles.container}>
+    <NonInteractiveText className={styles.container}>
       <div className={styles.header}>
-        <h3>Resumo das partes selecionadas</h3>
-        <p className={styles.totalQuestions}>
+        <NonInteractiveHeading level={3}>Resumo das partes selecionadas</NonInteractiveHeading>
+        <NonInteractiveParagraph className={styles.totalQuestions}>
           {totalQuestions} pergunta{totalQuestions !== 1 ? 's' : ''} adiciona{totalQuestions !== 1 ? 'is' : 'l'}
-        </p>
+        </NonInteractiveParagraph>
       </div>
       
       <div className={styles.bodyPartsList}>
@@ -67,28 +68,28 @@ export default function BodyPartSummary({ selectedBodyParts, gender }: BodyPartS
           const questionCount = getQuestionCountForBodyPart(partId);
           
           return (
-            <div key={partId} className={styles.bodyPartItem}>
+            <NonInteractiveText key={partId} className={styles.bodyPartItem}>
               <div className={styles.bodyPartInfo}>
-                <span className={styles.bodyPartName}>{partName}</span>
-                <span className={styles.questionCount}>
+                <NonInteractiveText as="span" className={styles.bodyPartName}>{partName}</NonInteractiveText>
+                <NonInteractiveText as="span" className={styles.questionCount}>
                   {questionCount} pergunta{questionCount !== 1 ? 's' : ''}
-                </span>
+                </NonInteractiveText>
               </div>
-            </div>
+            </NonInteractiveText>
           );
         })}
       </div>
 
       <div className={styles.standardQuestions}>
-        <div className={styles.bodyPartItem}>
+        <NonInteractiveText className={styles.bodyPartItem}>
           <div className={styles.bodyPartInfo}>
-            <span className={styles.bodyPartName}>Perguntas gerais</span>
-            <span className={styles.questionCount}>
+            <NonInteractiveText as="span" className={styles.bodyPartName}>Perguntas gerais</NonInteractiveText>
+            <NonInteractiveText as="span" className={styles.questionCount}>
               {priorityQuestions.length} pergunta{priorityQuestions.length !== 1 ? 's' : ''}
-            </span>
+            </NonInteractiveText>
           </div>
-        </div>
+        </NonInteractiveText>
       </div>
-    </div>
+    </NonInteractiveText>
   );
 }

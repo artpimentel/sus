@@ -38,7 +38,6 @@
   font-weight: 600;
   line-height: 1.3;
   font-family: var(--font-quicksand);
-  user-select: none;
   padding-bottom: var(--space-sm);
   border-bottom: 2px solid var(--primary-color);
   flex-shrink: 0;
@@ -62,7 +61,6 @@
   font-size: var(--ft-md);
   font-weight: 600;
   font-family: var(--font-quicksand);
-  user-select: none;
 }
 
 .partsList {
@@ -84,7 +82,6 @@
   line-height: 1.2;
   min-height: 2rem;
   transition: var(--transition-normal);
-  user-select: none;
   box-shadow: var(--shadow-sm);
 }
 
@@ -120,7 +117,6 @@
   color: var(--dark-complementary-color);
   font-size: var(--ft-md);
   font-family: var(--font-quicksand);
-  user-select: none;
   text-align: center;
   padding: var(--space-xl);
   border: 2px dashed var(--border-color);

@@ -7,6 +7,7 @@ import InterviewFlow, {
   InterviewQuestion,
 } from "@/components/InterviewFlow/InterviewFlow";
 import { ErrorBoundary } from "@/components/ErrorBoundary/ErrorBoundary";
+import StepHeader from "@/components/StepHeader/StepHeader";
 import styles from "@/components/InterviewFlow/InterviewFlow.module.css";
 import {
   getQuestionsForBodyParts,
@@ -183,9 +184,9 @@ export default function ClientScreeningInterview() {
 
   // Função para gerar senha aleatória
   const generatePassword = () => {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    const chars = "0123456789";
     let result = "";
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 3; i++) {
       result += chars.charAt(Math.floor(Math.random() * chars.length));
     }
     return result;
@@ -198,42 +199,51 @@ export default function ClientScreeningInterview() {
 
     return (
       <section className={styles.container}>
+        <StepHeader
+          title="Encontramos os seguintes dados"
+          description="Verifique se as informações encontradas em seu cadastro SUS ainda estão corretas."
+        />
+
         <div className={styles.content}>
-          <div className={styles.question}>
-            <h2>Estas informações ainda estão corretas?</h2>
-            <div className={styles.summary}>
-              <div className={styles.summaryItem}>
-                <strong>Fumante:</strong> {susData.isSmoker ? "Sim" : "Não"}
-              </div>
-              <div className={styles.summaryItem}>
-                <strong>Diabetes:</strong> {susData.hasDiabetes ? "Sim" : "Não"}
-              </div>
-              <div className={styles.summaryItem}>
-                <strong>Hipertensão:</strong>{" "}
-                {susData.hasHypertension ? "Sim" : "Não"}
-              </div>
+          <div className={styles.summary}>
+            <h3>Dados de Saúde</h3>
+            <div className={styles.summaryItem}>
+              <strong>Fumante:</strong> {susData.isSmoker ? "Sim" : "Não"}
+            </div>
+            <div className={styles.summaryItem}>
+              <strong>Diabetes:</strong> {susData.hasDiabetes ? "Sim" : "Não"}
+            </div>
+            <div className={styles.summaryItem}>
+              <strong>Hipertensão:</strong>{" "}
+              {susData.hasHypertension ? "Sim" : "Não"}
             </div>
           </div>
 
-          <div className={styles.actions}>
-            <button
-              className={`${styles.button} ${styles.secondary}`}
-              onClick={() => {
-                setSusDataConfirmed(false);
-                setCurrentPhase("unified-screening");
-              }}
-            >
-              Corrigir
-            </button>
-            <button
-              className={`${styles.button} ${styles.primary}`}
-              onClick={() => {
-                setSusDataConfirmed(true);
-                setCurrentPhase("unified-screening");
-              }}
-            >
-              Confirmar
-            </button>
+          <div className={styles.bottom}>
+            <p className={styles.confirmationText}>
+              Essas informações ainda estão corretas?
+            </p>
+
+            <div className={styles.actions}>
+              <button
+                className={`${styles.button} ${styles.secondary}`}
+                onClick={() => {
+                  setSusDataConfirmed(false);
+                  setCurrentPhase("unified-screening");
+                }}
+              >
+                Corrigir
+              </button>
+              <button
+                className={`${styles.button} ${styles.primary}`}
+                onClick={() => {
+                  setSusDataConfirmed(true);
+                  setCurrentPhase("unified-screening");
+                }}
+              >
+                Confirmar
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -360,7 +370,8 @@ export default function ClientScreeningInterview() {
         }}
       >
         <h1 style={{ color: "var(--primary-color)", marginBottom: "2rem" }}>
-          Triagem Concluída!
+          Agradecemos pela
+          <br /> sua paciência...
         </h1>
         <div
           style={{
@@ -383,7 +394,7 @@ export default function ClientScreeningInterview() {
             {generatedPassword}
           </div>
           <p style={{ color: "var(--dark-complementary-color)" }}>
-            Guarde esta senha e aguarde ser chamado para o atendimento médico.
+            Guarde esta senha e aguarde ser chamado.
           </p>
         </div>
         <button
@@ -392,10 +403,12 @@ export default function ClientScreeningInterview() {
             background: "var(--primary-color)",
             color: "white",
             border: "none",
-            padding: "1rem 2rem",
+            padding: "var(--space-lg)",
             borderRadius: "var(--radius-md)",
-            fontSize: "1rem",
+            fontFamily: "inherit",
+            fontSize: "var(--ft-md)",
             cursor: "pointer",
+            width: "100%",
           }}
         >
           Finalizar

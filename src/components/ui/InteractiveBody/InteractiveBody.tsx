@@ -3,6 +3,7 @@
 import { useState } from "react";
 import styles from "./InteractiveBody.module.css";
 import { getBodyPartInfo, BodyPartInfo } from "@/data/bodyPartInfo";
+import { withInteractionClass, InteractionClasses } from "@/utils/interactionUtils";
 
 interface InteractiveBodyProps {
   selectedParts: string[];
@@ -163,7 +164,7 @@ export default function InteractiveBody({
       </div>
 
       {/* Painel direito com título e informações da parte selecionada */}
-      <div className={styles.rightPanel}>
+      <div className={withInteractionClass(styles.rightPanel, 'NO_SELECT')}>
         {questionTitle && (
           <h2 className={styles.questionTitle}>{questionTitle}</h2>
         )}
@@ -188,11 +189,11 @@ export default function InteractiveBody({
                     </button>
                   </div>
 
-                  <div className={styles.partDescription}>
+                  <div className={withInteractionClass(styles.partDescription, 'NO_SELECT')}>
                     <p>{partInfo.description}</p>
                   </div>
 
-                  <div className={styles.symptomsSection}>
+                  <div className={withInteractionClass(styles.symptomsSection, 'NO_SELECT')}>
                     <h4>Sintomas comuns:</h4>
                     <ul className={styles.symptomsList}>
                       {partInfo.commonSymptoms.map((symptom, index) => (
@@ -201,7 +202,7 @@ export default function InteractiveBody({
                     </ul>
                   </div>
 
-                  <div className={styles.causesSection}>
+                  <div className={withInteractionClass(styles.causesSection, 'NO_SELECT')}>
                     <h4>Possíveis causas:</h4>
                     <ul className={styles.causesList}>
                       {partInfo.possibleCauses.map((cause, index) => (
@@ -215,7 +216,7 @@ export default function InteractiveBody({
           </div>
         ) : multiple && selectedParts.length > 0 ? (
           // Lista de partes selecionadas (modo múltipla seleção)
-          <div className={styles.selectedParts}>
+          <div className={withInteractionClass(styles.selectedParts, 'NO_SELECT')}>
             <h4>Partes selecionadas:</h4>
             <div className={styles.partsList}>
               {selectedParts.map((partId) => {
@@ -236,7 +237,7 @@ export default function InteractiveBody({
           </div>
         ) : (
           // Estado vazio
-          <div className={styles.selectedParts}>
+          <div className={withInteractionClass(styles.selectedParts, 'NO_SELECT')}>
             <h4>Ainda nenhuma parte do corpo foi selecionada...</h4>
             <div className={styles.emptyState}>
               Clique nas partes do corpo onde sente incômodo

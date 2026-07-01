@@ -42,6 +42,12 @@
   gap: var(--space-lg);
 }
 
+.bottom {
+  display: flex;
+  flex-flow: column;
+  gap: var(--space-lg);
+}
+
 .question {
   flex: 1;
   display: flex;
@@ -145,7 +151,6 @@
 }
 
 .summary {
-  flex: 1;
   background-color: var(--light-complementary-color);
   border-radius: var(--radius-md);
   padding: var(--space-xl);

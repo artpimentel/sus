@@ -8,14 +8,25 @@ import Label from "@/components/ui/Label/Label";
 import Dropdown from "@/components/ui/Dropdown/Dropdown";
 import InteractiveBody from "@/components/ui/InteractiveBody";
 import { InterviewStep } from "@/types/screening";
-import { formatDateInput, convertToISODate, convertFromISODate } from "@/utils/dateUtils";
+import {
+  formatDateInput,
+  convertToISODate,
+  convertFromISODate,
+} from "@/utils/dateUtils";
 
 export interface InterviewQuestion {
   id: string;
   title: string;
   titleForSelf: string;
   titleForOther: string;
-  type: "radio" | "date" | "text" | "name" | "body" | "conditional" | "conditional-dropdown";
+  type:
+    | "radio"
+    | "date"
+    | "text"
+    | "name"
+    | "body"
+    | "conditional"
+    | "conditional-dropdown";
   options?: Array<{ value: string; label: string }>;
   required?: boolean;
   placeholder?: string;
@@ -75,14 +86,14 @@ export default function InterviewFlow({
         options: question.options,
         completed: (() => {
           const answer = answers[question.id];
-          
+
           // Se a pergunta está antes do startFromQuestion, considera automaticamente completa
           if (index < startFromQuestion) {
             return true;
           }
-          
+
           if (!answer) return false;
-          
+
           if (question.type === "date") {
             // Para datas, verifica se está no formato completo
             if (typeof answer === "string") {
@@ -95,7 +106,7 @@ export default function InterviewFlow({
             }
             return false;
           }
-          
+
           if (question.type === "text") {
             // Para texto, verifica se não está vazio (apenas se for obrigatório)
             if (question.required === false) {
@@ -103,10 +114,14 @@ export default function InterviewFlow({
             }
             return typeof answer === "string" && answer.trim().length > 0;
           }
-          
+
           if (question.type === "name") {
             // Para nome, verifica se ambos os campos estão preenchidos
-            return typeof answer === "object" && answer?.firstName?.trim() && answer?.lastName?.trim();
+            return (
+              typeof answer === "object" &&
+              answer?.firstName?.trim() &&
+              answer?.lastName?.trim()
+            );
           }
 
           if (question.type === "body") {
@@ -120,12 +135,15 @@ export default function InterviewFlow({
           if (question.type === "conditional") {
             // Para conditional, verifica se respondeu sim/não
             if (!answer || !answer.primary) return false;
-            
+
             // Se respondeu "true" (sim), verifica se preencheu o campo secundário ou marcou "não sei"
             if (answer.primary === "true") {
-              return answer.dontKnow === true || (answer.secondary && answer.secondary.trim().length > 0);
+              return (
+                answer.dontKnow === true ||
+                (answer.secondary && answer.secondary.trim().length > 0)
+              );
             }
-            
+
             // Se respondeu "false" (não), está completo
             return true;
           }
@@ -133,16 +151,16 @@ export default function InterviewFlow({
           if (question.type === "conditional-dropdown") {
             // Para conditional-dropdown, verifica se respondeu sim/não
             if (!answer || !answer.primary) return false;
-            
+
             // Se respondeu "true" (sim), verifica se selecionou uma opção (sem opção "não sei")
             if (answer.primary === "true") {
               return answer.secondary && answer.secondary.trim().length > 0;
             }
-            
+
             // Se respondeu "false" (não), está completo
             return true;
           }
-          
+
           return !!answer;
         })(),
       })),
@@ -150,39 +168,49 @@ export default function InterviewFlow({
   );
 
   // Proteção contra índice inválido
-  const safeCurrentStep = Math.max(startFromQuestion, Math.min(currentStep, steps.length - 1));
+  const safeCurrentStep = Math.max(
+    startFromQuestion,
+    Math.min(currentStep, steps.length - 1),
+  );
   const currentStepData = steps[safeCurrentStep];
   const currentQuestion = questions[safeCurrentStep];
   const isLastStep = safeCurrentStep === steps.length - 1;
-  
+
   // Verifica se todas as perguntas relevantes (a partir de startFromQuestion) estão completas
-  const allStepsCompleted = steps.slice(startFromQuestion).every((step) => step.completed);
+  const allStepsCompleted = steps
+    .slice(startFromQuestion)
+    .every((step) => step.completed);
 
   // Proteção adicional: se não há steps ou currentStepData/currentQuestion são undefined
   if (steps.length === 0 || !currentStepData || !currentQuestion) {
     return (
-      <div style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        height: '100vh',
-        textAlign: 'center',
-        padding: '2rem'
-      }}>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "100vh",
+          textAlign: "center",
+          padding: "2rem",
+        }}
+      >
         <h2>Carregando...</h2>
         <p>Preparando as perguntas da triagem.</p>
       </div>
     );
   }
 
-  const handleAnswerChange = (questionId: string, value: string | string[] | object) => {
+  const handleAnswerChange = (
+    questionId: string,
+    value: string | string[] | object,
+  ) => {
     const newAnswers = {
       ...answers,
       [questionId]: value,
     };
     setAnswers(newAnswers);
-    
+
     // Chama o callback se fornecido
     if (onAnswerChange) {
       onAnswerChange(newAnswers);
@@ -252,12 +280,25 @@ export default function InterviewFlow({
       if (Array.isArray(answer) && answer.length > 0) {
         // Mapear IDs para nomes das partes do corpo
         const bodyPartsMap: Record<string, string> = {
-          head: "Cabeça", neck: "Pescoço", chest: "Peito", shoulders: "Ombros",
-          arms: "Braços", elbows: "Cotovelos", forearms: "Antebraços", hands: "Mãos",
-          abdomen: "Abdômen", pelvis: "Pelve", hip: "Quadril", thighs: "Coxas",
-          knees: "Joelhos", shins: "Canelas", feet: "Pés"
+          head: "Cabeça",
+          neck: "Pescoço",
+          chest: "Peito",
+          shoulders: "Ombros",
+          arms: "Braços",
+          elbows: "Cotovelos",
+          forearms: "Antebraços",
+          hands: "Mãos",
+          abdomen: "Abdômen",
+          pelvis: "Pelve",
+          hip: "Quadril",
+          thighs: "Coxas",
+          knees: "Joelhos",
+          shins: "Canelas",
+          feet: "Pés",
         };
-        return answer.map(partId => bodyPartsMap[partId] || partId).join(", ");
+        return answer
+          .map((partId) => bodyPartsMap[partId] || partId)
+          .join(", ");
       }
       return "Nenhuma parte selecionada";
     }
@@ -270,11 +311,11 @@ export default function InterviewFlow({
 
     if (type === "conditional") {
       if (!answer || !answer.primary) return "Não informado";
-      
+
       if (answer.primary === "false") {
         return "Não";
       }
-      
+
       if (answer.primary === "true") {
         if (answer.dontKnow === true) {
           return "Sim - Não sei o valor";
@@ -284,27 +325,29 @@ export default function InterviewFlow({
         }
         return "Sim";
       }
-      
+
       return "Não informado";
     }
 
     if (type === "conditional-dropdown") {
       if (!answer || !answer.primary) return "Não informado";
-      
+
       if (answer.primary === "false") {
         return "Não";
       }
-      
+
       if (answer.primary === "true") {
         if (answer.secondary && answer.secondary.trim()) {
           // Busca o label da opção selecionada
           const question = questions.find((q) => q.id === questionId);
-          const option = question?.options?.find((opt) => opt.value === answer.secondary);
+          const option = question?.options?.find(
+            (opt) => opt.value === answer.secondary,
+          );
           return `Sim - ${option?.label || answer.secondary}`;
         }
         return "Sim";
       }
-      
+
       return "Não informado";
     }
 
@@ -317,10 +360,11 @@ export default function InterviewFlow({
       {questions.slice(startFromQuestion).map((question) => {
         const label = summaryLabels[question.id] || question.title;
         const answer = answers[question.id];
-        
+
         return (
           <div key={question.id} className={styles.summaryItem}>
-            <strong>{label}:</strong> {renderAnswer(question.id, question.type, answer)}
+            <strong>{label}:</strong>{" "}
+            {renderAnswer(question.id, question.type, answer)}
           </div>
         );
       })}
@@ -336,24 +380,24 @@ export default function InterviewFlow({
         />
         <div className={styles.content}>
           {renderSummary()}
-          <p className={styles.confirmationText}>
-            {confirmationText}
-          </p>
-          <div className={styles.actions}>
-            <button
-              className={`${styles.button} ${styles.secondary}`}
-              onClick={handleBack}
-              disabled={isLoading}
-            >
-              Voltar
-            </button>
-            <button
-              className={`${styles.button} ${styles.primary}`}
-              onClick={handleComplete}
-              disabled={isLoading}
-            >
-              {isLoading ? "Finalizando..." : "Confirmar"}
-            </button>
+          <div className={styles.bottom}>
+            <p className={styles.confirmationText}>{confirmationText}</p>
+            <div className={styles.actions}>
+              <button
+                className={`${styles.button} ${styles.secondary}`}
+                onClick={handleBack}
+                disabled={isLoading}
+              >
+                Voltar
+              </button>
+              <button
+                className={`${styles.button} ${styles.primary}`}
+                onClick={handleComplete}
+                disabled={isLoading}
+              >
+                {isLoading ? "Finalizando..." : "Confirmar"}
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -362,129 +406,77 @@ export default function InterviewFlow({
 
   return (
     <section className={styles.container}>
-      <StepHeader
-        title={title}
-        description={description}
-      />
+      <StepHeader title={title} description={description} />
 
       <div className={styles.content}>
         <div className={styles.question}>
-          {currentQuestion.type !== "body" && (
-            <h2>{currentStepData.title}</h2>
-          )}
+          {currentQuestion.type !== "body" && <h2>{currentStepData.title}</h2>}
 
           {currentStepData.type === "radio" && currentStepData.options && (
             <RadioGroup
               name={`question-${safeCurrentStep}`}
               options={currentStepData.options}
               value={getCurrentAnswer()}
-              onChange={(value) => handleAnswerChange(currentQuestion.id, value)}
+              onChange={(value) =>
+                handleAnswerChange(currentQuestion.id, value)
+              }
               vertical={currentQuestion.verticalLayout}
             />
           )}
 
-          {currentQuestion.type === "conditional" && currentQuestion.conditional && (
-            <div className={styles.conditionalQuestion}>
-              <RadioGroup
-                name={`question-${safeCurrentStep}-primary`}
-                options={[
-                  { value: "true", label: "Sim" },
-                  { value: "false", label: "Não" }
-                ]}
-                value={getCurrentAnswer()?.primary || ""}
-                onChange={(value) => {
-                  const currentAnswer = getCurrentAnswer() || {};
-                  handleAnswerChange(currentQuestion.id, {
-                    ...currentAnswer,
-                    primary: value,
-                    // Reset secondary fields when changing primary answer
-                    secondary: value === "false" ? "" : currentAnswer.secondary || "",
-                    dontKnow: value === "false" ? false : currentAnswer.dontKnow || false
-                  });
-                }}
-              />
-              
-              {getCurrentAnswer()?.primary === "true" && (
-                <div className={styles.conditionalFields}>
-                  <Label label={currentQuestion.conditional.secondaryLabel || "Valor"} htmlFor={`${currentQuestion.id}-secondary`}>
-                    <input
-                      type="text"
-                      id={`${currentQuestion.id}-secondary`}
-                      placeholder={currentQuestion.conditional.secondaryPlaceholder || ""}
-                      value={getCurrentAnswer()?.secondary || ""}
-                      onChange={(e) => {
-                        const currentAnswer = getCurrentAnswer() || {};
-                        handleAnswerChange(currentQuestion.id, {
-                          ...currentAnswer,
-                          secondary: e.target.value,
-                          dontKnow: false // Desabilita checkbox se digitou algo
-                        });
-                      }}
-                      disabled={getCurrentAnswer()?.dontKnow === true}
-                    />
-                  </Label>
-                  
-                  <label className={styles.checkboxLabel}>
-                    <input
-                      type="checkbox"
-                      checked={getCurrentAnswer()?.dontKnow === true}
-                      onChange={(e) => {
-                        const currentAnswer = getCurrentAnswer() || {};
-                        handleAnswerChange(currentQuestion.id, {
-                          ...currentAnswer,
-                          dontKnow: e.target.checked,
-                          secondary: e.target.checked ? "" : currentAnswer.secondary || ""
-                        });
-                      }}
-                    />
-                    {currentQuestion.conditional.checkboxLabel || "Não sei"}
-                  </label>
-                </div>
-              )}
-            </div>
-          )}
+          {currentQuestion.type === "conditional" &&
+            currentQuestion.conditional && (
+              <div className={styles.conditionalQuestion}>
+                <RadioGroup
+                  name={`question-${safeCurrentStep}-primary`}
+                  options={[
+                    { value: "true", label: "Sim" },
+                    { value: "false", label: "Não" },
+                  ]}
+                  value={getCurrentAnswer()?.primary || ""}
+                  onChange={(value) => {
+                    const currentAnswer = getCurrentAnswer() || {};
+                    handleAnswerChange(currentQuestion.id, {
+                      ...currentAnswer,
+                      primary: value,
+                      // Reset secondary fields when changing primary answer
+                      secondary:
+                        value === "false" ? "" : currentAnswer.secondary || "",
+                      dontKnow:
+                        value === "false"
+                          ? false
+                          : currentAnswer.dontKnow || false,
+                    });
+                  }}
+                />
 
-          {currentQuestion.type === "conditional-dropdown" && currentQuestion.conditional && (
-            <div className={styles.conditionalQuestion}>
-              <RadioGroup
-                name={`question-${safeCurrentStep}-primary`}
-                options={[
-                  { value: "true", label: "Sim" },
-                  { value: "false", label: "Não" }
-                ]}
-                value={getCurrentAnswer()?.primary || ""}
-                onChange={(value) => {
-                  const currentAnswer = getCurrentAnswer() || {};
-                  handleAnswerChange(currentQuestion.id, {
-                    ...currentAnswer,
-                    primary: value,
-                    // Reset secondary fields when changing primary answer
-                    secondary: value === "false" ? "" : currentAnswer.secondary || "",
-                    dontKnow: value === "false" ? false : currentAnswer.dontKnow || false
-                  });
-                }}
-              />
-              
-              {getCurrentAnswer()?.primary === "true" && (
-                <div className={styles.conditionalFields}>
-                  <Label label={currentQuestion.conditional.secondaryLabel || "Opção"} htmlFor={`${currentQuestion.id}-secondary`}>
-                    <Dropdown
-                      options={currentQuestion.options || []}
-                      value={getCurrentAnswer()?.secondary || ""}
-                      placeholder={currentQuestion.conditional.secondaryPlaceholder || "Selecione"}
-                      onSelect={(value) => {
-                        const currentAnswer = getCurrentAnswer() || {};
-                        handleAnswerChange(currentQuestion.id, {
-                          ...currentAnswer,
-                          secondary: value,
-                          dontKnow: false // Desabilita checkbox se selecionou algo
-                        });
-                      }}
-                      searchable={true}
-                    />
-                  </Label>
-                  
-                  {currentQuestion.conditional.checkboxLabel && (
+                {getCurrentAnswer()?.primary === "true" && (
+                  <div className={styles.conditionalFields}>
+                    <Label
+                      label={
+                        currentQuestion.conditional.secondaryLabel || "Valor"
+                      }
+                      htmlFor={`${currentQuestion.id}-secondary`}
+                    >
+                      <input
+                        type="text"
+                        id={`${currentQuestion.id}-secondary`}
+                        placeholder={
+                          currentQuestion.conditional.secondaryPlaceholder || ""
+                        }
+                        value={getCurrentAnswer()?.secondary || ""}
+                        onChange={(e) => {
+                          const currentAnswer = getCurrentAnswer() || {};
+                          handleAnswerChange(currentQuestion.id, {
+                            ...currentAnswer,
+                            secondary: e.target.value,
+                            dontKnow: false, // Desabilita checkbox se digitou algo
+                          });
+                        }}
+                        disabled={getCurrentAnswer()?.dontKnow === true}
+                      />
+                    </Label>
+
                     <label className={styles.checkboxLabel}>
                       <input
                         type="checkbox"
@@ -494,17 +486,95 @@ export default function InterviewFlow({
                           handleAnswerChange(currentQuestion.id, {
                             ...currentAnswer,
                             dontKnow: e.target.checked,
-                            secondary: e.target.checked ? "" : currentAnswer.secondary || ""
+                            secondary: e.target.checked
+                              ? ""
+                              : currentAnswer.secondary || "",
                           });
                         }}
                       />
-                      {currentQuestion.conditional.checkboxLabel}
+                      {currentQuestion.conditional.checkboxLabel || "Não sei"}
                     </label>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
+                  </div>
+                )}
+              </div>
+            )}
+
+          {currentQuestion.type === "conditional-dropdown" &&
+            currentQuestion.conditional && (
+              <div className={styles.conditionalQuestion}>
+                <RadioGroup
+                  name={`question-${safeCurrentStep}-primary`}
+                  options={[
+                    { value: "true", label: "Sim" },
+                    { value: "false", label: "Não" },
+                  ]}
+                  value={getCurrentAnswer()?.primary || ""}
+                  onChange={(value) => {
+                    const currentAnswer = getCurrentAnswer() || {};
+                    handleAnswerChange(currentQuestion.id, {
+                      ...currentAnswer,
+                      primary: value,
+                      // Reset secondary fields when changing primary answer
+                      secondary:
+                        value === "false" ? "" : currentAnswer.secondary || "",
+                      dontKnow:
+                        value === "false"
+                          ? false
+                          : currentAnswer.dontKnow || false,
+                    });
+                  }}
+                />
+
+                {getCurrentAnswer()?.primary === "true" && (
+                  <div className={styles.conditionalFields}>
+                    <Label
+                      label={
+                        currentQuestion.conditional.secondaryLabel || "Opção"
+                      }
+                      htmlFor={`${currentQuestion.id}-secondary`}
+                    >
+                      <Dropdown
+                        options={currentQuestion.options || []}
+                        value={getCurrentAnswer()?.secondary || ""}
+                        placeholder={
+                          currentQuestion.conditional.secondaryPlaceholder ||
+                          "Selecione"
+                        }
+                        onSelect={(value) => {
+                          const currentAnswer = getCurrentAnswer() || {};
+                          handleAnswerChange(currentQuestion.id, {
+                            ...currentAnswer,
+                            secondary: value,
+                            dontKnow: false, // Desabilita checkbox se selecionou algo
+                          });
+                        }}
+                        searchable={true}
+                      />
+                    </Label>
+
+                    {currentQuestion.conditional.checkboxLabel && (
+                      <label className={styles.checkboxLabel}>
+                        <input
+                          type="checkbox"
+                          checked={getCurrentAnswer()?.dontKnow === true}
+                          onChange={(e) => {
+                            const currentAnswer = getCurrentAnswer() || {};
+                            handleAnswerChange(currentQuestion.id, {
+                              ...currentAnswer,
+                              dontKnow: e.target.checked,
+                              secondary: e.target.checked
+                                ? ""
+                                : currentAnswer.secondary || "",
+                            });
+                          }}
+                        />
+                        {currentQuestion.conditional.checkboxLabel}
+                      </label>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
 
           {currentStepData.type === "date" && (
             <Label label="Data de nascimento" htmlFor="birthDate">
@@ -535,7 +605,9 @@ export default function InterviewFlow({
                 id={currentQuestion.id}
                 placeholder={currentQuestion.placeholder || ""}
                 value={getCurrentAnswer()}
-                onChange={(e) => handleAnswerChange(currentQuestion.id, e.target.value)}
+                onChange={(e) =>
+                  handleAnswerChange(currentQuestion.id, e.target.value)
+                }
                 maxLength={currentQuestion.maxLength}
               />
             </Label>
@@ -543,7 +615,10 @@ export default function InterviewFlow({
 
           {currentQuestion.type === "name" && (
             <div className={styles.nameFields}>
-              <Label label="Primeiro nome" htmlFor={`${currentQuestion.id}-first`}>
+              <Label
+                label="Primeiro nome"
+                htmlFor={`${currentQuestion.id}-first`}
+              >
                 <input
                   type="text"
                   id={`${currentQuestion.id}-first`}
@@ -581,7 +656,9 @@ export default function InterviewFlow({
           {currentQuestion.type === "body" && (
             <InteractiveBody
               selectedParts={getCurrentAnswer()}
-              onChange={(selectedParts) => handleAnswerChange(currentQuestion.id, selectedParts)}
+              onChange={(selectedParts) =>
+                handleAnswerChange(currentQuestion.id, selectedParts)
+              }
               multiple={currentQuestion.multiple !== false} // Default: true
               questionTitle={currentStepData.title}
             />
@@ -593,11 +670,14 @@ export default function InterviewFlow({
           <div className={styles.progressBar}>
             <div
               className={styles.progressFill}
-              style={{ width: `${((safeCurrentStep - startFromQuestion + 1) / (steps.length - startFromQuestion)) * 100}%` }}
+              style={{
+                width: `${((safeCurrentStep - startFromQuestion + 1) / (steps.length - startFromQuestion)) * 100}%`,
+              }}
             />
           </div>
           <span className={styles.progressText}>
-            {safeCurrentStep - startFromQuestion + 1} de {steps.length - startFromQuestion}
+            {safeCurrentStep - startFromQuestion + 1} de{" "}
+            {steps.length - startFromQuestion}
           </span>
         </div>
 

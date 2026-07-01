@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useScreening } from "../provider";
 import { formatAndCapitalizeDisplayName } from "@/utils/displayName";
 import StepHeader from "@/components/StepHeader/StepHeader";
+import { NonInteractiveText, NonInteractiveHeading, NonInteractiveParagraph } from "@/components/ui/NonInteractiveText";
 import { Stethoscope, Pill, FileText, Syringe } from "lucide-react";
 
 interface MenuCard {
@@ -52,7 +53,7 @@ export default function ClientMenu() {
 
   const handleCardClick = (cardId: string) => {
     console.log(`Card clicked: ${cardId}`);
-    
+
     switch (cardId) {
       case "medical-care":
         router.push("/screening");
@@ -107,13 +108,13 @@ export default function ClientMenu() {
                   className={styles.cardImage}
                 />
               ) : (
-                <option.icon size={64} className={styles.cardIcon} />
+                <option.icon size={80} className={styles.cardIcon} />
               )}
             </div>
-            <div className={styles.intro}>
-              <h2 className={styles.cardTitle}>{option.title}</h2>
-              <p className={styles.cardDescription}>{option.description}</p>
-            </div>
+            <NonInteractiveText className={styles.intro}>
+              <NonInteractiveHeading level={2} className={styles.cardTitle}>{option.title}</NonInteractiveHeading>
+              <NonInteractiveParagraph className={styles.cardDescription}>{option.description}</NonInteractiveParagraph>
+            </NonInteractiveText>
           </div>
         ))}
       </div>
